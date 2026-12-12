@@ -1,6 +1,6 @@
 ---
 name: bot-check
-description: "Run BOT. acceptance checks using its virtual environment: pytest, flake8, black, isort and bandit, with explicit failures and timeouts."
+description: "Run BOT. acceptance checks using its virtual environment: file sizes, the names lock, pytest, flake8, black, isort and bandit, with explicit failures and timeouts."
 ---
 
 For an explicit request to run checks, inspect `.github/workflows/ci.yml` for drift first, then run `python "<plugin-root>/scripts/bot_project.py" check --cwd "<working-directory>"`. Resolve plugin-root as `../..` relative to this file. This executes repository code, writes pytest coverage output and may take minutes; it does not format source, start the bot, commit or push. Without a checkout virtual environment, require `--python <interpreter>` rather than silently choosing a global installation.

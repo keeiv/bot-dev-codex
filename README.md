@@ -32,7 +32,7 @@ codex plugin add bot-dev-codex@bot-dev-codex-local
 
 Git remote、根提交與設定僅作工作流程提示，不構成身分驗證。使用者明確表明自己是維護者，且授權交付時，可以直接推送；貢獻者使用 PR。原生輸出預設英文，回覆語言遵循使用者與 Codex 現有設定，不安裝或發布私人繁中插件。
 
-掃描不連網、不讀 `.env` 或正式資料庫。檢查會執行專案程式並產生 coverage 檔；普通檢查移除繼承的 MySQL 連線與整合測試環境變數。MySQL 整合測試需獨立安排，跳過不可當成驗證通過。
+掃描不連網、不讀 `.env` 或正式資料庫。檢查會執行專案程式（檔案長度、名稱鎖定、pytest、flake8、black、isort、bandit），不產生 coverage 檔；普通檢查移除繼承的 MySQL 連線與整合測試環境變數。MySQL 整合測試需獨立安排，跳過不可當成驗證通過。
 
 ## 開發驗證
 

@@ -17,12 +17,15 @@ FINGERPRINT = (
     "pyproject.toml",
 )
 ROOT_COMMIT = "94daa94685e308daf3d6c8a9a81a83b97a7d816a"
+# What follows the interpreter, in the order the repository's CI runs them.
 CHECKS = (
-    ("pytest", ("pytest", "-v", "--cov=src", "--cov-report=xml")),
-    ("flake8", ("flake8", "src", "services", "tests")),
-    ("black", ("black", "--check", "src", "services", "tests")),
-    ("isort", ("isort", "--check-only", "src", "services", "tests")),
-    ("bandit", ("bandit", "-r", "src", "services", "-ll")),
+    ("sizes", ("config/sizes/check_sizes.py",)),
+    ("names", ("config/names/check_names.py",)),
+    ("pytest", ("-m", "pytest", "-q")),
+    ("flake8", ("-m", "flake8", "src", "tests")),
+    ("black", ("-m", "black", "--check", "src", "tests")),
+    ("isort", ("-m", "isort", "--check-only", "src", "tests")),
+    ("bandit", ("-m", "bandit", "-r", "src", "-ll")),
 )
 
 
@@ -173,7 +176,7 @@ def check(cwd, python=None, timeout=600):
         print(f"Running {name}", flush=True)
         try:
             run = subprocess.run(
-                [str(interpreter.resolve()), "-m", *args],
+                [str(interpreter.resolve()), *args],
                 cwd=root,
                 env=env,
                 timeout=timeout,

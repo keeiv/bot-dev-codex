@@ -116,7 +116,7 @@ class DetectionTests(unittest.TestCase):
                 {"MYSQL_INTEGRATION_TEST": "1", "MYSQL_PASSWORD": "fake-test-value"},
             ):
                 self.assertEqual(bot.check(folder, executable, 1), 1)
-            self.assertEqual(len(observed), 5)
+            self.assertEqual(len(observed), len(bot.CHECKS))
             self.assertTrue(
                 all(not any(k.startswith("MYSQL_") for k in env) for env in observed)
             )
